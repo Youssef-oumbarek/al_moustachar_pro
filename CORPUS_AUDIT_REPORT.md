@@ -19,10 +19,14 @@
 | Fichiers en double exact (même SHA-256) | **3** groupes |
 | Fichiers temporaires `tmp*.json` | **25** |
 
-**Correction importante vs le cahier des charges :** la Moudawana annoncée à 1 506 articles ne
-correspond PAS au contenu réel de ce corpus (aucun fichier nommé Moudawana/Code de la famille n'a
-été trouvé dans les dossiers ; le plus proche est `قانون الالتزامات والعقود` — 1 315 records).
-Le chiffre de 1 506 articles doit être vérifié avec l'équipe (document source du cahier technique).
+**Moudawana identifiée — nombre d'articles à confirmer** *(correction du 17/11/2026, remplace la
+conclusion erronée « Moudawana absente »)* : le Code de la famille marocain est présent sous le
+nom `المادة الأسرية/مدونة الأسرة.json` — **399 articles** (المادة 1 → المادة 400, sans المادة 139),
+JSON valide, zéro référence dupliquée, zéro champ manquant. **L'écart avec les 1 506 articles
+annoncés dans le cahier technique est majeur (399 ≠ 1 506)** : le chiffre du cahier des charges
+doit être rectifié ou sa source documentée (le Code de la famille marocain de 2004 comporte
+officiellement 400 articles, ce qui correspond aux données réelles : 399 records + المادة 139
+absente du fichier). À faire valider par l'encadrante.
 
 ## 2. Répartition par domaine
 
@@ -200,10 +204,32 @@ contradictoire. Décision de version requise avant ingestion.
    à valider avant ingestion (l'audit ne modifie rien).
 6. **FaQ hors schéma lois** : pipeline séparé (ou exclusion de la v1) — ne pas ingérer comme
    des articles citables.
-7. **Moudawana absente** : vérifier avec l'équipe où se trouve le Code de la famille (1 506
-   articles annoncés) — il n'est pas dans ce ZIP sous ce nom.
+7. **Moudawana identifiée** : `المادة الأسرية/مدونة الأسرة.json` — 399 articles (1→400, المادة 139
+   absente), fichier valide et propre. Écart majeur avec les 1 506 articles annoncés dans le
+   cahier technique → chiffre à rectifier avec l'encadrante ; « المادة 139 » à rechercher
+   (absence réelle dans la loi ou record perdu lors de la collecte ?).
 
-## 8. Méthodologie
+## 8. Vérification ciblée — Moudawana (`مدونة الأسرة.json`)
+
+*Vérification demandée le 17/11/2026 après identification du fichier par l'équipe.*
+
+| Contrôle | Résultat |
+|---|---|
+| Localisation | `المادة الأسرية/مدونة الأسرة.json` (153 213 octets, unique dans le corpus) |
+| JSON valide | **Oui** — liste de 399 objets |
+| Clés des records | 100 % `{reference, contenu}` — aucune variante |
+| `reference` manquante | **0** |
+| `contenu` manquant / vide | **0** / **0** |
+| Références dupliquées | **0** |
+| Format des références | 100 % `المادة N` (numérique standard) |
+| Script arabe dans `contenu` | 100 % des records |
+| Couverture numérique | المادة 1 → المادة 400, **المادة 139 absente** |
+| **Total réel** | **399 articles** vs **1 506 annoncés** dans le cahier technique → écart à faire valider |
+
+Premier record : `المادة 1` — « يطلق على هذا القانون اسم مدونة الأسرة… » (désignation de la loi).
+Dernier record : `المادة 400` — renvoi au rite malékite (article final typique de la Moudawana).
+
+## 9. Méthodologie
 
 - Copie extraite vers un dossier temporaire d'audit ; ZIP source intact.
 - Parcours récursif `rglob('*.json')`, décodage utf-8-sig, analyse structurelle + contenus.
