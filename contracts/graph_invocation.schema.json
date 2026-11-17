@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://al-moustachar.local/contracts/graph_invocation.schema.json",
+  "title": "AL-MOUSTACHAR - FastAPI <-> LangGraph invocation contract",
+  "description": "PROVISIONAL contract describing how the FastAPI backend (Ayman) invokes the LangGraph main workflow (Youssef): input, output, statuses, structured errors and traceable legal sources. Nothing in this file is validated by the team yet.",
+  "version": "0.1.0-provisional",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["input", "output"],
+  "properties": {
+    "input": {
+      "type": "object",
+      "description": "Payload sent by FastAPI to start one workflow run.",
+      "additionalProperties": false,
+      "required": ["question"],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "description": "User question in Arabic or French. Blank / whitespace-only values are rejected."
+        },
+        "language": {
+          "description": "Request language. Optional: the workflow detects it when absent.",
+          "enum": ["fr", "ar"]
+        },
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Ephemeral session identifier (UUID v4). Generated server-side when absent."
+        },
+        "context": {
+          "type": "object",
+          "description": "PROVISIONAL: optional authorized context (e.g. uploaded document_id). Structure to be confirmed with Amal and Ayman.",
+          "additionalProperties": true
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "description": "Structured result returned by the workflow to FastAPI.",
+      "additionalProperties": false,
+      "required": ["session_id", "status"],
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "description": "Global workflow status (UI contract with Samia). Agent-level statuses are NOT exposed here.",
+          "enum": ["processing", "completed", "needs_review", "rejected", "failed"]
+        },
+        "final_answer": {
+          "type": ["string", "null"],
+          "description": "User-facing answer. Null when the workflow failed or is awaiting review."
+        },
+        "language": {
+          "enum": ["fr", "ar", null]
+        },
+        "intent": {
+          "enum": ["legal_question", "document_analysis", "inheritance_calculation", "unknown", null]
+        },
+        "selected_agent": {
+          "enum": ["legal_agent", "document_agent", "inheritance_calculator", "fallback", null]
+        },
+        "sources": {
+          "type": "array",
+          "description": "Traceable sources backing the answer (F-03/F-04). Empty = no evidence -> abstention.",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "confidence": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Confidence score. Thresholds are provisional and must be set after a measured baseline."
+        },
+        "requires_human_review": {
+          "type": "boolean",
+          "description": "True when the workflow was suspended for HITL (F-08)."
+        },
+        "hitl_decision": {
+          "enum": ["not_required", "pending", "approved", "rejected"],
+          "description": "PROVISIONAL naming, to be confirmed with Samia (UI) and Ayman (persistence)."
+        },
+        "errors": {
+          "type": "array",
+          "description": "Structured, non-fatal errors (F-10). Never contain secrets or personal data.",
+          "items": {
+            "$ref": "#/$defs/error"
+          }
+        },
+        "iteration_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Auto-correction loop counter. Hard cap = 5; runtime target MAX_ITERATIONS = 3 (provisional)."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "description": "PROVISIONAL: must be aligned with the corpus Data Schema v1.0 (sample corpus only exposes reference/contenu).",
+      "additionalProperties": false,
+      "required": ["document_id", "article_reference", "content_excerpt"],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier of the source legal document."
+        },
+        "document_title": {
+          "type": ["string", "null"]
+        },
+        "article_reference": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Article reference, e.g. 'المادة 5'."
+        },
+        "content_excerpt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Verbatim excerpt of the retrieved passage. Never fabricated."
+        },
+        "language": {
+          "enum": ["fr", "ar", null]
+        },
+        "source_url": {
+          "type": ["string", "null"],
+          "description": "URL to the official source, when available."
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Machine-readable code. PROVISIONAL list to be frozen with Ayman: AGENT_TIMEOUT, AGENT_FAILED, NO_SOURCES_FOUND, INVALID_INPUT, VALIDATION_FAILED."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "node": {
+          "type": ["string", "null"],
+          "description": "Graph node that produced the error."
+        },
+        "timestamp": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "UTC timestamp."
+        }
+      }
+    }
+  },
+  "x-team-validation": {
+    "status": "provisional - NOT validated by any team member yet",
+    "must_be_confirmed_by": {
+      "ayman": "Invocation transport (REST/streaming), internal authentication, timeouts, error mapping FastAPI<->graph, state persistence in PostgreSQL",
+      "younes": "Exact shape of Legal Agent agent_result, sources[] mapping to RAG output, abstention behavior",
+      "amal": "Exact shape of Document Agent agent_result, document_id semantics, agent status nomenclature (queued/processing/completed/needs_review/failed)",
+      "samia": "Mapping of global statuses to UI display, fields displayed for sources[]"
+    },
+    "open_questions": [
+      "Is the invocation synchronous (wait for final answer) or does FastAPI poll a run id?",
+      "Which member owns the inheritance calculation rules (formalization + expert validation)?",
+      "Field names of SourceReference vs the corpus Data Schema v1.0 (document identity missing in the sample corpus).",
+      "Should context carry document_id for Document Agent runs, and who validates upload limits?"
+    ]
+  }
+}
