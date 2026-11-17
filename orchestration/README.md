@@ -13,7 +13,7 @@ réponse structurée et traçable.
 ## Avancement (plan J1 → J5 de la fiche individuelle)
 
 - [x] **J1** — État partagé (`state.py`) + contrat d'invocation (`contracts/`) — *Tâche 0*
-- [ ] **J2** — Graphe minimal exécutable `START → analyze → route → mock_agent → validate → END`
+- [x] **J2** — Graphe minimal exécutable `START → analyze → route → mock_agent → validate → END` — *Tâche 1*
 - [ ] **J3** — Routes `legal` / `document` / `inheritance` / `fallback` + tests unitaires
 - [ ] **J4** — Adaptateurs d'appel agents (contrats validés avec Younes et Amal)
 - [ ] **J5** — Contrôle des sources, gestion d'erreurs, boucle bornée, interruption HITL testée
@@ -24,7 +24,7 @@ réponse structurée et traçable.
 |---|---|---|
 | `state.py` | Schéma Pydantic v2 de l'état partagé du graphe (source unique de vérité) | ✅ Tâche 0 |
 | `__init__.py` | Exports publics du package | ✅ Tâche 0 |
-| `graph.py` | StateGraph principal | ⏳ J2 (non créé) |
+| `graph.py` | StateGraph minimal J2 : nœuds analyze / route / mock_agent / validate + détection déterministe langue/intention + abstention sans sources | ✅ Tâche 1 |
 | `nodes/` | Nœuds analyze / route / validate / finalize / hitl | ⏳ J2-J5 (non créé) |
 | `adapters/` | Adaptateurs d'appel agents (mocks contractuels d'abord) | ⏳ J4 (non créé) |
 

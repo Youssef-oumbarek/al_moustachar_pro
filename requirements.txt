@@ -3,7 +3,8 @@
 
 pydantic>=2.7,<3
 pytest>=8.0
+langgraph>=1.0,<2.0
 
-# NOTE: langgraph, the OpenRouter LLM client, fastapi/uvicorn and vector-store
-# clients are deliberately NOT listed yet. They will be added in their own
-# approved phases (graph skeleton = Task 1) to avoid unused dependencies.
+# NOTE: the OpenRouter LLM client, fastapi/uvicorn and vector-store clients
+# are deliberately NOT listed yet. They will be added in their own approved
+# phases to avoid unused dependencies.
