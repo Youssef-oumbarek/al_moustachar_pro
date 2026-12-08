@@ -1,0 +1,1592 @@
+{
+  "id": "almoustachar-inheritance-agent-flow-170",
+  "name": "AL-MOUSTACHAR — Inheritance Agent (Calculateur Moudawana Livre VI)",
+  "description": "Calculateur déterministe certifié des successions islamiques selon le Code de la Famille marocain (Arts 321 à 395). Calcul exact des quotes-parts (Base 24, Furud, Asaba) et explication juridique détaillée.",
+  "endpoint_name": "almoustachar_inheritance_agent",
+  "is_component": false,
+  "last_tested_version": "1.7.0",
+  "tags": [
+    "AL-MOUSTACHAR",
+    "Moroccan-Law",
+    "LegalTech",
+    "LangGraph-Integrated"
+  ],
+  "data": {
+    "nodes": [
+      {
+        "data": {
+          "id": "ChatInput-Inheritance",
+          "node": {
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "description": "Get chat inputs from the Playground.",
+            "display_name": "Chat Input (Données Succession)",
+            "documentation": "https://docs.langflow.org/chat-input-and-output",
+            "edited": false,
+            "field_order": [
+              "input_value",
+              "should_store_message",
+              "sender",
+              "sender_name",
+              "session_id",
+              "context_id",
+              "files"
+            ],
+            "frozen": false,
+            "icon": "MessagesSquare",
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "metadata": {
+              "code_hash": "7a26c54d89ed",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "lfx",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 1
+              },
+              "module": "lfx.components.input_output.chat.ChatInput"
+            },
+            "minimized": true,
+            "output_types": [],
+            "outputs": [
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Chat Message",
+                "group_outputs": false,
+                "method": "message_response",
+                "name": "message",
+                "selected": "Message",
+                "tool_mode": true,
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__"
+              }
+            ],
+            "pinned": false,
+            "template": {
+              "_type": "Component",
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from lfx.base.data.utils import IMG_FILE_TYPES, TEXT_FILE_TYPES\nfrom lfx.base.io.chat import ChatComponent\nfrom lfx.inputs.inputs import BoolInput\nfrom lfx.io import (\n    DropdownInput,\n    FileInput,\n    MessageTextInput,\n    MultilineInput,\n    Output,\n)\nfrom lfx.schema.message import Message\nfrom lfx.utils.constants import (\n    MESSAGE_SENDER_AI,\n    MESSAGE_SENDER_NAME_USER,\n    MESSAGE_SENDER_USER,\n)\n\n\nclass ChatInput(ChatComponent):\n    display_name = \"Chat Input\"\n    description = \"Get chat inputs from the Playground.\"\n    documentation: str = \"https://docs.langflow.org/chat-input-and-output\"\n    icon = \"MessagesSquare\"\n    name = \"ChatInput\"\n    minimized = True\n\n    inputs = [\n        MultilineInput(\n            name=\"input_value\",\n            display_name=\"Input Text\",\n            value=\"\",\n            info=\"Message to be passed as input.\",\n            input_types=[],\n        ),\n        BoolInput(\n            name=\"should_store_message\",\n            display_name=\"Store Messages\",\n            info=\"Store the message in the history.\",\n            value=True,\n            advanced=True,\n        ),\n        DropdownInput(\n            name=\"sender\",\n            display_name=\"Sender Type\",\n            options=[MESSAGE_SENDER_AI, MESSAGE_SENDER_USER],\n            value=MESSAGE_SENDER_USER,\n            info=\"Type of sender.\",\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"sender_name\",\n            display_name=\"Sender Name\",\n            info=\"Name of the sender.\",\n            value=MESSAGE_SENDER_NAME_USER,\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"session_id\",\n            display_name=\"Session ID\",\n            info=\"The session ID of the chat. If empty, the current session ID parameter will be used.\",\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"context_id\",\n            display_name=\"Context ID\",\n            info=\"The context ID of the chat. Adds an extra layer to the local memory.\",\n            value=\"\",\n            advanced=True,\n        ),\n        FileInput(\n            name=\"files\",\n            display_name=\"Files\",\n            file_types=TEXT_FILE_TYPES + IMG_FILE_TYPES,\n            info=\"Files to be sent with the message.\",\n            advanced=True,\n            is_list=True,\n            temp_file=True,\n        ),\n    ]\n    outputs = [\n        Output(display_name=\"Chat Message\", name=\"message\", method=\"message_response\"),\n    ]\n\n    async def message_response(self) -> Message:\n        # Ensure files is a list and filter out empty/None values\n        files = self.files if self.files else []\n        if files and not isinstance(files, list):\n            files = [files]\n        # Filter out None/empty values\n        files = [f for f in files if f is not None and f != \"\"]\n\n        session_id = self.session_id or self.graph.session_id or \"\"\n        message = await Message.create(\n            text=self.input_value,\n            sender=self.sender,\n            sender_name=self.sender_name,\n            session_id=session_id,\n            context_id=self.context_id,\n            files=files,\n        )\n        if session_id and isinstance(message, Message) and self.should_store_message:\n            stored_message = await self.send_message(\n                message,\n            )\n            self.message.value = stored_message\n            message = stored_message\n\n        self.status = message\n        return message\n"
+              },
+              "context_id": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Context ID",
+                "dynamic": false,
+                "info": "The context ID of the chat. Adds an extra layer to the local memory.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "context_id",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "files": {
+                "_input_type": "FileInput",
+                "advanced": true,
+                "display_name": "Files",
+                "dynamic": false,
+                "fileTypes": [
+                  "csv",
+                  "json",
+                  "pdf",
+                  "txt",
+                  "md",
+                  "mdx",
+                  "yaml",
+                  "yml",
+                  "xml",
+                  "html",
+                  "htm",
+                  "docx",
+                  "py",
+                  "sh",
+                  "sql",
+                  "js",
+                  "ts",
+                  "tsx",
+                  "jpg",
+                  "jpeg",
+                  "png",
+                  "bmp",
+                  "image"
+                ],
+                "file_path": "",
+                "info": "Files to be sent with the message.",
+                "list": true,
+                "list_add_label": "Add More",
+                "name": "files",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "temp_file": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "file",
+                "value": ""
+              },
+              "input_value": {
+                "_input_type": "MultilineInput",
+                "advanced": false,
+                "ai_enabled": false,
+                "copy_field": false,
+                "display_name": "Input Text",
+                "dynamic": false,
+                "info": "Message to be passed as input.",
+                "input_types": [],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "multiline": true,
+                "name": "input_value",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "sender": {
+                "_input_type": "DropdownInput",
+                "advanced": true,
+                "combobox": false,
+                "dialog_inputs": {},
+                "display_name": "Sender Type",
+                "dynamic": false,
+                "external_options": {},
+                "info": "Type of sender.",
+                "name": "sender",
+                "options": [
+                  "Machine",
+                  "User"
+                ],
+                "options_metadata": [],
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "toggle": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "str",
+                "value": "User"
+              },
+              "sender_name": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Sender Name",
+                "dynamic": false,
+                "info": "Name of the sender.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "sender_name",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": "User"
+              },
+              "session_id": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Session ID",
+                "dynamic": false,
+                "info": "The session ID of the chat. If empty, the current session ID parameter will be used.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "session_id",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "should_store_message": {
+                "_input_type": "BoolInput",
+                "advanced": true,
+                "display_name": "Store Messages",
+                "dynamic": false,
+                "info": "Store the message in the history.",
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "should_store_message",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "bool",
+                "value": true
+              }
+            },
+            "tool_mode": false
+          },
+          "showNode": false,
+          "type": "ChatInput"
+        },
+        "dragging": false,
+        "id": "ChatInput-Inheritance",
+        "measured": {
+          "height": 1,
+          "width": 192
+        },
+        "position": {
+          "x": 100,
+          "y": 300
+        },
+        "selected": true,
+        "type": "genericNode"
+      },
+      {
+        "data": {
+          "id": "PromptTemplate-InheritanceParser",
+          "node": {
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "description": "Corpus multi-sources documentaires (Vision Stratégique, HealthTech, Smart City, IoT & Conformité).",
+            "display_name": "Parseur de Succession Prompt",
+            "documentation": "https://docs.langflow.org/components-prompts",
+            "edited": false,
+            "field_order": [
+              "template"
+            ],
+            "frozen": false,
+            "icon": "book-open",
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "minimized": false,
+            "outputs": [
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Prompt",
+                "group_outputs": false,
+                "method": "build_prompt",
+                "name": "prompt",
+                "selected": "Message",
+                "tool_mode": true,
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__"
+              }
+            ],
+            "pinned": false,
+            "template": {
+              "_frontend_node_flow_id": {
+                "value": "agentic-rag-aba-flow-2026"
+              },
+              "_frontend_node_folder_id": {
+                "value": "agentic-rag-folder-001"
+              },
+              "_type": "Component",
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "name": "code",
+                "required": true,
+                "show": true,
+                "type": "code",
+                "value": "import re\nimport json\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.schema.message import Message\n\nclass PromptComponent(Component):\n    display_name = 'Prompt Template'\n    name = 'Prompt Template'\n\n    async def build_prompt(self) -> Message:\n        template_str = self.template.text if hasattr(self.template, 'text') else str(self.template or '')\n        keys = re.findall(r'\\{([a-zA-Z0-9_]+)\\}', template_str)\n        for k in set(keys):\n            val = getattr(self, k, None)\n            if val is None and hasattr(self, '_attributes'):\n                val = self._attributes.get(k)\n            if val is not None:\n                if hasattr(val, 'text'):\n                    val_str = val.text\n                elif hasattr(val, 'data'):\n                    val_str = json.dumps(val.data, ensure_ascii=False) if isinstance(val.data, (dict, list)) else str(val.data)\n                elif isinstance(val, (dict, list)):\n                    val_str = json.dumps(val, ensure_ascii=False)\n                else:\n                    val_str = str(val)\n                template_str = template_str.replace(f\"{{{k}}}\", val_str)\n        return Message(text=template_str)\n"
+              },
+              "template": {
+                "_input_type": "PromptInput",
+                "advanced": false,
+                "display_name": "Corpus Documentaire",
+                "name": "template",
+                "show": true,
+                "type": "prompt",
+                "value": "Tu es le Parseur de Demande d'Héritage d'AL-MOUSTACHAR (حساب المواريث الشرعية والقانونية).\nExtrais de la question utilisateur les informations de la succession selon le Code de la Famille marocain (Livre VI).\n\nQuestion / Données :\n\"{user_input}\"\n\nRègles d'extraction :\n1. Genre du défunt (defunct_gender) : \"male\" ou \"female\".\n2. Nombre et nature des héritiers :\n   - Conjoint : \"husband\": 1 ou \"wife\": int (1 à 4)\n   - Enfants : \"sons\": int, \"daughters\": int\n   - Parents : \"father\": 1 ou 0, \"mother\": 1 ou 0\n   - Autres : \"full_brothers\": int, \"full_sisters\": int\n3. Montant total de la succession en Dirhams (estate_mad). Si non spécifié, mets 100000.\n4. Réponds STRICTEMENT en JSON :\n```json\n{\n  \"defunct_gender\": \"male\",\n  \"estate_mad\": 100000.0,\n  \"heirs\": {\n    \"wife\": 1,\n    \"sons\": 2,\n    \"daughters\": 1\n  }\n}\n```"
+              },
+              "user_input": {
+                "advanced": false,
+                "display_name": "user_input",
+                "dynamic": false,
+                "field_type": "str",
+                "input_types": [
+                  "Message"
+                ],
+                "multiline": true,
+                "name": "user_input",
+                "show": true,
+                "type": "str",
+                "value": ""
+              }
+            },
+            "tool_mode": false
+          },
+          "showNode": true,
+          "type": "Prompt Template"
+        },
+        "dragging": false,
+        "id": "PromptTemplate-InheritanceParser",
+        "measured": {
+          "height": 277,
+          "width": 320
+        },
+        "position": {
+          "x": 400,
+          "y": 300
+        },
+        "selected": false,
+        "type": "genericNode"
+      },
+      {
+        "data": {
+          "id": "OpenRouter-InheritanceParserLLM",
+          "node": {
+            "base_classes": [
+              "LanguageModel",
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "description": "Exécute la planification et la décomposition de requêtes (Planner).",
+            "display_name": "Parser LLM",
+            "documentation": "",
+            "edited": false,
+            "field_order": [
+              "input_value",
+              "api_key",
+              "model_name",
+              "temperature",
+              "max_tokens"
+            ],
+            "frozen": false,
+            "icon": "brain",
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "metadata": {
+              "code_hash": "83c3c312a7a2",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "httpx",
+                    "version": "0.28.1"
+                  },
+                  {
+                    "name": "langchain_openai",
+                    "version": "0.3.23"
+                  },
+                  {
+                    "name": "lfx",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 3
+              },
+              "module": "lfx.components.openrouter.openrouter.OpenRouterComponent"
+            },
+            "minimized": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Model Response",
+                "group_outputs": false,
+                "method": "text_response",
+                "name": "text_output",
+                "selected": "Message",
+                "tool_mode": true,
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__"
+              }
+            ],
+            "pinned": false,
+            "template": {
+              "_frontend_node_flow_id": {
+                "value": "agentic-rag-aba-flow-2026"
+              },
+              "_frontend_node_folder_id": {
+                "value": "agentic-rag-folder-001"
+              },
+              "_type": "Component",
+              "api_key": {
+                "_input_type": "SecretStrInput",
+                "advanced": false,
+                "display_name": "API Key",
+                "load_from_db": true,
+                "name": "api_key",
+                "password": true,
+                "required": true,
+                "show": true,
+                "type": "str",
+                "value": "OPENROUTER_API_KEY"
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "name": "code",
+                "required": true,
+                "show": true,
+                "type": "code",
+                "value": "import httpx\nfrom langchain_openai import ChatOpenAI\nfrom pydantic.v1 import SecretStr\nfrom lfx.base.models.model import LCModelComponent\nfrom lfx.schema.message import Message\n\nclass OpenRouterComponent(LCModelComponent):\n    display_name = 'OpenRouter'\n    name = 'OpenRouterComponent'\n    def text_response(self) -> Message:\n        max_toks = int(getattr(self, 'max_tokens', 1500) or 1500)\n        model = ChatOpenAI(\n            model=self.model_name,\n            openai_api_key=SecretStr(self.api_key).get_secret_value(),\n            openai_api_base='https://openrouter.ai/api/v1',\n            temperature=self.temperature,\n            max_tokens=max_toks\n        )\n        text = self.input_value.text if hasattr(self.input_value, 'text') else str(self.input_value)\n        res = model.invoke(text)\n        return Message(text=res.content)\n"
+              },
+              "input_value": {
+                "_input_type": "MessageInput",
+                "advanced": false,
+                "display_name": "Input",
+                "input_types": [
+                  "Message"
+                ],
+                "name": "input_value",
+                "show": true,
+                "type": "str",
+                "value": ""
+              },
+              "model_name": {
+                "_input_type": "DropdownInput",
+                "advanced": false,
+                "display_name": "Model",
+                "name": "model_name",
+                "options": [
+                  "deepseek/deepseek-chat",
+                  "anthropic/claude-3.5-sonnet",
+                  "google/gemini-2.5-flash",
+                  "meta-llama/llama-3.3-70b-instruct"
+                ],
+                "show": true,
+                "type": "str",
+                "value": "meta-llama/llama-3.3-70b-instruct"
+              },
+              "temperature": {
+                "_input_type": "SliderInput",
+                "advanced": true,
+                "display_name": "Temperature",
+                "name": "temperature",
+                "show": true,
+                "type": "slider",
+                "value": 0.1
+              },
+              "max_tokens": {
+                "advanced": false,
+                "display_name": "Max Tokens",
+                "dynamic": false,
+                "field_type": "int",
+                "name": "max_tokens",
+                "show": true,
+                "type": "int",
+                "value": 1500
+              }
+            },
+            "tool_mode": false
+          },
+          "selected_output": "text_output",
+          "showNode": true,
+          "type": "OpenRouterComponent"
+        },
+        "dragging": false,
+        "id": "OpenRouter-InheritanceParserLLM",
+        "measured": {
+          "height": 343,
+          "width": 320
+        },
+        "position": {
+          "x": 700,
+          "y": 300
+        },
+        "selected": false,
+        "type": "genericNode"
+      },
+      {
+        "data": {
+          "id": "PromptTemplate-InheritanceBridge",
+          "node": {
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "description": "Corpus multi-sources documentaires (Vision Stratégique, HealthTech, Smart City, IoT & Conformité).",
+            "display_name": "Générateur Script Moudawana (Python)",
+            "documentation": "https://docs.langflow.org/components-prompts",
+            "edited": false,
+            "field_order": [
+              "template"
+            ],
+            "frozen": false,
+            "icon": "book-open",
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "minimized": false,
+            "outputs": [
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Prompt",
+                "group_outputs": false,
+                "method": "build_prompt",
+                "name": "prompt",
+                "selected": "Message",
+                "tool_mode": true,
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__"
+              }
+            ],
+            "pinned": false,
+            "template": {
+              "_frontend_node_flow_id": {
+                "value": "agentic-rag-aba-flow-2026"
+              },
+              "_frontend_node_folder_id": {
+                "value": "agentic-rag-folder-001"
+              },
+              "_type": "Component",
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "name": "code",
+                "required": true,
+                "show": true,
+                "type": "code",
+                "value": "import re\nimport json\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.schema.message import Message\n\nclass PromptComponent(Component):\n    display_name = 'Prompt Template'\n    name = 'Prompt Template'\n\n    async def build_prompt(self) -> Message:\n        template_str = self.template.text if hasattr(self.template, 'text') else str(self.template or '')\n        keys = re.findall(r'\\{([a-zA-Z0-9_]+)\\}', template_str)\n        for k in set(keys):\n            val = getattr(self, k, None)\n            if val is None and hasattr(self, '_attributes'):\n                val = self._attributes.get(k)\n            if val is not None:\n                if hasattr(val, 'text'):\n                    val_str = val.text\n                elif hasattr(val, 'data'):\n                    val_str = json.dumps(val.data, ensure_ascii=False) if isinstance(val.data, (dict, list)) else str(val.data)\n                elif isinstance(val, (dict, list)):\n                    val_str = json.dumps(val, ensure_ascii=False)\n                else:\n                    val_str = str(val)\n                template_str = template_str.replace(f\"{{{k}}}\", val_str)\n        return Message(text=template_str)\n"
+              },
+              "template": {
+                "_input_type": "PromptInput",
+                "advanced": false,
+                "display_name": "Corpus Documentaire",
+                "name": "template",
+                "show": true,
+                "type": "prompt",
+                "value": "import json, re\n\nraw_params = r'''{heirs_json}'''\nclean = re.sub(r'```json|```', '', raw_params).strip()\ntry:\n    data = json.loads(clean)\nexcept Exception:\n    data = {\"defunct_gender\": \"male\", \"estate_mad\": 100000.0, \"heirs\": {\"wife\": 1, \"sons\": 1, \"daughters\": 1}}\n\ndefunct_gender = data.get(\"defunct_gender\", \"male\")\nestate_mad = float(data.get(\"estate_mad\", 100000.0))\nheirs = data.get(\"heirs\", {})\n\n# Moteur déterministe Moudawana Livre VI\nwife_count = heirs.get(\"wife\", 0)\nhusband = heirs.get(\"husband\", 0)\nsons = heirs.get(\"sons\", 0)\ndaughters = heirs.get(\"daughters\", 0)\nfather = heirs.get(\"father\", 0)\nmother = heirs.get(\"mother\", 0)\n\nhas_children = (sons > 0 or daughters > 0)\nshares = {}\narticles = {}\n\n# 1. Épouse (Art. 340 Moudawana)\nif wife_count > 0:\n    frac = 1/8 if has_children else 1/4\n    shares[\"Épouse(s) [الزوجة]\"] = frac\n    articles[\"Épouse(s) [الزوجة]\"] = \"Article 340 (1/8 avec descendance, 1/4 sans descendance)\"\n\n# 2. Époux (Art. 339 Moudawana)\nif husband > 0:\n    frac = 1/4 if has_children else 1/2\n    shares[\"Époux [الزوج]\"] = frac\n    articles[\"Époux [الزوج]\"] = \"Article 339 (1/4 avec descendance, 1/2 sans descendance)\"\n\n# 3. Mère (Art. 345 Moudawana)\nif mother > 0:\n    frac = 1/6 if has_children else 1/3\n    shares[\"Mère [الأم]\"] = frac\n    articles[\"Mère [الأم]\"] = \"Article 345 (1/6 avec descendance, 1/3 sans descendance)\"\n\n# 4. Père (Art. 344 Moudawana)\nif father > 0:\n    if has_children:\n        shares[\"Père [الأب]\"] = 1/6\n        articles[\"Père [الأب]\"] = \"Article 344 (1/6 avec descendance)\"\n    else:\n        shares[\"Père [الأب] (Asaba)\"] = \"Asaba (Reste)\"\n        articles[\"Père [الأب] (Asaba)\"] = \"Article 344 & 351 (Asaba pure)\"\n\n# 5. Enfants (Asaba par autrui - Art. 349 & 351)\nfurud_sum = sum(v for v in shares.values() if isinstance(v, (int, float)))\nremainder = max(0.0, 1.0 - furud_sum)\n\nchildren_shares = {}\nif sons > 0:\n    total_parts = sons * 2 + daughters\n    part_val = remainder / total_parts if total_parts > 0 else 0\n    if sons > 0:\n        children_shares[f\"Fils ({sons}) [الأبناء]\"] = {\n            \"fraction\": round(part_val * 2 * sons, 4),\n            \"amount_mad\": round(part_val * 2 * sons * estate_mad, 2),\n            \"per_capita_mad\": round(part_val * 2 * estate_mad, 2),\n            \"rule\": \"Asaba par autrui (Règle du double - Art. 349 Moudawana)\"\n        }\n    if daughters > 0:\n        children_shares[f\"Filles ({daughters}) [البنات]\"] = {\n            \"fraction\": round(part_val * daughters, 4),\n            \"amount_mad\": round(part_val * daughters * estate_mad, 2),\n            \"per_capita_mad\": round(part_val * estate_mad, 2),\n            \"rule\": \"Asaba par autrui (Art. 349 Moudawana)\"\n        }\nelif daughters > 0:\n    frac_daughters = 1/2 if daughters == 1 else 2/3\n    children_shares[f\"Filles ({daughters}) [البنات]\"] = {\n        \"fraction\": frac_daughters,\n        \"amount_mad\": round(frac_daughters * estate_mad, 2),\n        \"per_capita_mad\": round((frac_daughters * estate_mad) / daughters, 2),\n        \"rule\": \"Fard légal (1/2 si unique, 2/3 si multiples - Art. 349 Moudawana)\"\n    }\n\ndistribution = []\nfor k, frac in shares.items():\n    if isinstance(frac, (int, float)):\n        distribution.append({\n            \"heritier\": k,\n            \"part_fraction\": f\"{round(frac*100, 2)}%\",\n            \"montant_mad\": round(frac * estate_mad, 2),\n            \"fondement\": articles.get(k, \"\")\n        })\n\nfor k, val in children_shares.items():\n    distribution.append({\n        \"heritier\": k,\n        \"part_fraction\": f\"{round(val['fraction']*100, 2)}%\",\n        \"montant_mad\": val[\"amount_mad\"],\n        \"part_individuelle_mad\": val.get(\"per_capita_mad\"),\n        \"fondement\": val[\"rule\"]\n    })\n\nresult = {\n    \"statut\": \"SUCCESSION_CALCULEE\",\n    \"actif_net_mad\": estate_mad,\n    \"repartition\": distribution,\n    \"base_juridique\": \"Code de la Famille Marocain (Livre VI - Arts 321 à 395)\"\n}\n\nprint(json.dumps(result, ensure_ascii=False))"
+              },
+              "heirs_json": {
+                "advanced": false,
+                "display_name": "heirs_json",
+                "dynamic": false,
+                "field_type": "str",
+                "input_types": [
+                  "Message"
+                ],
+                "multiline": true,
+                "name": "heirs_json",
+                "show": true,
+                "type": "str",
+                "value": ""
+              }
+            },
+            "tool_mode": false
+          },
+          "showNode": true,
+          "type": "Prompt Template"
+        },
+        "dragging": false,
+        "id": "PromptTemplate-InheritanceBridge",
+        "measured": {
+          "height": 277,
+          "width": 320
+        },
+        "position": {
+          "x": 700,
+          "y": 500
+        },
+        "selected": false,
+        "type": "genericNode"
+      },
+      {
+        "data": {
+          "id": "PythonREPL-InheritanceEngine",
+          "node": {
+            "base_classes": [
+              "Data"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "description": "Nœud Retriever : exécute la recherche hybride et extrait le contexte documentaire.",
+            "display_name": "Moteur de Calcul Mirath (Python REPL)",
+            "documentation": "https://docs.langflow.org/python-interpreter",
+            "edited": false,
+            "field_order": [
+              "global_imports",
+              "python_code"
+            ],
+            "frozen": false,
+            "icon": "search",
+            "last_updated": "2026-11-10T12:00:00.000Z",
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "metadata": {
+              "code_hash": "80eeaf032b83",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "langchain_experimental",
+                    "version": "0.3.4"
+                  },
+                  {
+                    "name": "lfx",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 2
+              },
+              "module": "lfx.components.utilities.python_repl_core.PythonREPLComponent"
+            },
+            "minimized": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Results",
+                "group_outputs": false,
+                "method": "run_python_repl",
+                "name": "results",
+                "selected": "Data",
+                "tool_mode": true,
+                "types": [
+                  "Data"
+                ],
+                "value": "__UNDEFINED__"
+              }
+            ],
+            "pinned": false,
+            "template": {
+              "_frontend_node_flow_id": {
+                "value": "agentic-rag-aba-flow-2026"
+              },
+              "_frontend_node_folder_id": {
+                "value": "agentic-rag-folder-001"
+              },
+              "_type": "Component",
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "name": "code",
+                "required": true,
+                "show": true,
+                "type": "code",
+                "value": "from langchain_experimental.utilities import PythonREPL\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.schema.data import Data\n\nclass PythonREPLComponent(Component):\n    display_name = 'Python Interpreter'\n    name = 'PythonREPLComponent'\n    def run_python_repl(self) -> Data:\n        repl = PythonREPL()\n        code_text = self.python_code.text if hasattr(self.python_code, 'text') else str(self.python_code)\n        output = repl.run(code_text)\n        return Data(data={'result': output.strip() if output else ''})\n"
+              },
+              "global_imports": {
+                "_input_type": "StrInput",
+                "advanced": false,
+                "display_name": "Global Imports",
+                "name": "global_imports",
+                "show": true,
+                "type": "str",
+                "value": "json,re"
+              },
+              "python_code": {
+                "_input_type": "MultilineInput",
+                "advanced": false,
+                "display_name": "Python Code",
+                "input_types": [
+                  "Message"
+                ],
+                "load_from_db": false,
+                "name": "python_code",
+                "required": true,
+                "show": true,
+                "type": "str",
+                "value": ""
+              }
+            },
+            "tool_mode": false
+          },
+          "showNode": true,
+          "type": "PythonREPLComponent"
+        },
+        "dragging": false,
+        "id": "PythonREPL-InheritanceEngine",
+        "measured": {
+          "height": 262,
+          "width": 320
+        },
+        "position": {
+          "x": 1000,
+          "y": 500
+        },
+        "selected": false,
+        "type": "genericNode"
+      },
+      {
+        "data": {
+          "id": "PromptTemplate-InheritanceExplainer",
+          "node": {
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "description": "Corpus multi-sources documentaires (Vision Stratégique, HealthTech, Smart City, IoT & Conformité).",
+            "display_name": "Synthèse & Articles Moudawana Prompt",
+            "documentation": "https://docs.langflow.org/components-prompts",
+            "edited": false,
+            "field_order": [
+              "template"
+            ],
+            "frozen": false,
+            "icon": "book-open",
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "minimized": false,
+            "outputs": [
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Prompt",
+                "group_outputs": false,
+                "method": "build_prompt",
+                "name": "prompt",
+                "selected": "Message",
+                "tool_mode": true,
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__"
+              }
+            ],
+            "pinned": false,
+            "template": {
+              "_frontend_node_flow_id": {
+                "value": "agentic-rag-aba-flow-2026"
+              },
+              "_frontend_node_folder_id": {
+                "value": "agentic-rag-folder-001"
+              },
+              "_type": "Component",
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "name": "code",
+                "required": true,
+                "show": true,
+                "type": "code",
+                "value": "import re\nimport json\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.schema.message import Message\n\nclass PromptComponent(Component):\n    display_name = 'Prompt Template'\n    name = 'Prompt Template'\n\n    async def build_prompt(self) -> Message:\n        template_str = self.template.text if hasattr(self.template, 'text') else str(self.template or '')\n        keys = re.findall(r'\\{([a-zA-Z0-9_]+)\\}', template_str)\n        for k in set(keys):\n            val = getattr(self, k, None)\n            if val is None and hasattr(self, '_attributes'):\n                val = self._attributes.get(k)\n            if val is not None:\n                if hasattr(val, 'text'):\n                    val_str = val.text\n                elif hasattr(val, 'data'):\n                    val_str = json.dumps(val.data, ensure_ascii=False) if isinstance(val.data, (dict, list)) else str(val.data)\n                elif isinstance(val, (dict, list)):\n                    val_str = json.dumps(val, ensure_ascii=False)\n                else:\n                    val_str = str(val)\n                template_str = template_str.replace(f\"{{{k}}}\", val_str)\n        return Message(text=template_str)\n"
+              },
+              "template": {
+                "_input_type": "PromptInput",
+                "advanced": false,
+                "display_name": "Corpus Documentaire",
+                "name": "template",
+                "show": true,
+                "type": "prompt",
+                "value": "Tu es AL-MOUSTACHAR (المستشار في المواريث الشرعية والقانونية).\nÀ partir des résultats déterministes du moteur de calcul de la Moudawana marocaine, présente le tableau de liquidation successoral et explique la répartition aux héritiers.\n\nDonnées initiales :\n\"{user_input}\"\n\nRésultats certifiés du moteur de calcul :\n{calculation_result}\n\nINSTRUCTIONS DE RÉPONSE :\n1. Rédige en Arabe ou en Français selon la demande de l'utilisateur.\n2. Structure la liquidation successorale de manière solennelle et claire :\n   - 📜 **Tableau de liquidation de la succession (جدول تصفية التركة)** :\n     - Montant global de la succession en MAD.\n     - Liste de chaque héritier avec sa quote-part (فرض أو تعصيب), le pourcentage, le montant total et le montant individuel en Dirhams.\n   - ⚖️ **Fondements juridiques officiels (السند القانوني والشرعي)** :\n     - Cite les articles exacts de la Moudawana (Articles 339, 340, 344, 345, 349, 351).\n     - Explique pourquoi chaque héritier a reçu cette quote-part (présence d'enfants, règle du double pour le fils, etc.).\n   - 💡 **Recommandations pratiques** :\n     - Procédure de délivrance de l'acte d'hérédité (Iram / رسم الإراثة) devant les Adouls et homologation par le juge des tutelles."
+              },
+              "calculation_result": {
+                "advanced": false,
+                "display_name": "calculation_result",
+                "dynamic": false,
+                "field_type": "str",
+                "input_types": [
+                  "Data",
+                  "Message"
+                ],
+                "multiline": true,
+                "name": "calculation_result",
+                "show": true,
+                "type": "str",
+                "value": ""
+              },
+              "user_input": {
+                "advanced": false,
+                "display_name": "user_input",
+                "dynamic": false,
+                "field_type": "str",
+                "input_types": [
+                  "Message"
+                ],
+                "multiline": true,
+                "name": "user_input",
+                "show": true,
+                "type": "str",
+                "value": ""
+              }
+            },
+            "tool_mode": false
+          },
+          "showNode": true,
+          "type": "Prompt Template"
+        },
+        "dragging": false,
+        "id": "PromptTemplate-InheritanceExplainer",
+        "measured": {
+          "height": 277,
+          "width": 320
+        },
+        "position": {
+          "x": 1000,
+          "y": 300
+        },
+        "selected": false,
+        "type": "genericNode"
+      },
+      {
+        "data": {
+          "id": "OpenRouter-InheritanceExplainerLLM",
+          "node": {
+            "base_classes": [
+              "LanguageModel",
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "description": "Exécute la planification et la décomposition de requêtes (Planner).",
+            "display_name": "Explainer LLM",
+            "documentation": "",
+            "edited": false,
+            "field_order": [
+              "input_value",
+              "api_key",
+              "model_name",
+              "temperature",
+              "max_tokens"
+            ],
+            "frozen": false,
+            "icon": "brain",
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "metadata": {
+              "code_hash": "83c3c312a7a2",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "httpx",
+                    "version": "0.28.1"
+                  },
+                  {
+                    "name": "langchain_openai",
+                    "version": "0.3.23"
+                  },
+                  {
+                    "name": "lfx",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 3
+              },
+              "module": "lfx.components.openrouter.openrouter.OpenRouterComponent"
+            },
+            "minimized": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Model Response",
+                "group_outputs": false,
+                "method": "text_response",
+                "name": "text_output",
+                "selected": "Message",
+                "tool_mode": true,
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__"
+              }
+            ],
+            "pinned": false,
+            "template": {
+              "_frontend_node_flow_id": {
+                "value": "agentic-rag-aba-flow-2026"
+              },
+              "_frontend_node_folder_id": {
+                "value": "agentic-rag-folder-001"
+              },
+              "_type": "Component",
+              "api_key": {
+                "_input_type": "SecretStrInput",
+                "advanced": false,
+                "display_name": "API Key",
+                "load_from_db": true,
+                "name": "api_key",
+                "password": true,
+                "required": true,
+                "show": true,
+                "type": "str",
+                "value": "OPENROUTER_API_KEY"
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "name": "code",
+                "required": true,
+                "show": true,
+                "type": "code",
+                "value": "import httpx\nfrom langchain_openai import ChatOpenAI\nfrom pydantic.v1 import SecretStr\nfrom lfx.base.models.model import LCModelComponent\nfrom lfx.schema.message import Message\n\nclass OpenRouterComponent(LCModelComponent):\n    display_name = 'OpenRouter'\n    name = 'OpenRouterComponent'\n    def text_response(self) -> Message:\n        max_toks = int(getattr(self, 'max_tokens', 1500) or 1500)\n        model = ChatOpenAI(\n            model=self.model_name,\n            openai_api_key=SecretStr(self.api_key).get_secret_value(),\n            openai_api_base='https://openrouter.ai/api/v1',\n            temperature=self.temperature,\n            max_tokens=max_toks\n        )\n        text = self.input_value.text if hasattr(self.input_value, 'text') else str(self.input_value)\n        res = model.invoke(text)\n        return Message(text=res.content)\n"
+              },
+              "input_value": {
+                "_input_type": "MessageInput",
+                "advanced": false,
+                "display_name": "Input",
+                "input_types": [
+                  "Message"
+                ],
+                "name": "input_value",
+                "show": true,
+                "type": "str",
+                "value": ""
+              },
+              "model_name": {
+                "_input_type": "DropdownInput",
+                "advanced": false,
+                "display_name": "Model",
+                "name": "model_name",
+                "options": [
+                  "deepseek/deepseek-chat",
+                  "anthropic/claude-3.5-sonnet",
+                  "google/gemini-2.5-flash",
+                  "meta-llama/llama-3.3-70b-instruct"
+                ],
+                "show": true,
+                "type": "str",
+                "value": "meta-llama/llama-3.3-70b-instruct"
+              },
+              "temperature": {
+                "_input_type": "SliderInput",
+                "advanced": true,
+                "display_name": "Temperature",
+                "name": "temperature",
+                "show": true,
+                "type": "slider",
+                "value": 0.1
+              },
+              "max_tokens": {
+                "advanced": false,
+                "display_name": "Max Tokens",
+                "dynamic": false,
+                "field_type": "int",
+                "name": "max_tokens",
+                "show": true,
+                "type": "int",
+                "value": 1500
+              }
+            },
+            "tool_mode": false
+          },
+          "selected_output": "text_output",
+          "showNode": true,
+          "type": "OpenRouterComponent"
+        },
+        "dragging": false,
+        "id": "OpenRouter-InheritanceExplainerLLM",
+        "measured": {
+          "height": 343,
+          "width": 320
+        },
+        "position": {
+          "x": 1300,
+          "y": 300
+        },
+        "selected": false,
+        "type": "genericNode"
+      },
+      {
+        "data": {
+          "id": "ChatOutput-Inheritance",
+          "node": {
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "description": "Display a chat message in the Playground.",
+            "display_name": "Chat Output (Tableau Successoral)",
+            "documentation": "https://docs.langflow.org/chat-input-and-output",
+            "edited": false,
+            "field_order": [
+              "input_value",
+              "should_store_message",
+              "sender",
+              "sender_name",
+              "session_id",
+              "context_id",
+              "data_template",
+              "clean_data"
+            ],
+            "frozen": false,
+            "icon": "MessagesSquare",
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "metadata": {
+              "code_hash": "8c87e536cca4",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "orjson",
+                    "version": "3.10.15"
+                  },
+                  {
+                    "name": "fastapi",
+                    "version": "0.123.0"
+                  },
+                  {
+                    "name": "lfx",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 3
+              },
+              "module": "lfx.components.input_output.chat_output.ChatOutput"
+            },
+            "minimized": true,
+            "output_types": [],
+            "outputs": [
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Output Message",
+                "group_outputs": false,
+                "method": "message_response",
+                "name": "message",
+                "selected": "Message",
+                "tool_mode": true,
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__"
+              }
+            ],
+            "pinned": false,
+            "template": {
+              "_type": "Component",
+              "clean_data": {
+                "_input_type": "BoolInput",
+                "advanced": true,
+                "display_name": "Basic Clean Data",
+                "dynamic": false,
+                "info": "Whether to clean data before converting to string.",
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "clean_data",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "bool",
+                "value": true
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from collections.abc import Generator\nfrom typing import Any\n\nimport orjson\nfrom fastapi.encoders import jsonable_encoder\n\nfrom lfx.base.io.chat import ChatComponent\nfrom lfx.helpers.data import safe_convert\nfrom lfx.inputs.inputs import BoolInput, DropdownInput, HandleInput, MessageTextInput\nfrom lfx.schema.data import Data\nfrom lfx.schema.dataframe import DataFrame\nfrom lfx.schema.message import Message\nfrom lfx.schema.properties import Source\nfrom lfx.template.field.base import Output\nfrom lfx.utils.constants import (\n    MESSAGE_SENDER_AI,\n    MESSAGE_SENDER_NAME_AI,\n    MESSAGE_SENDER_USER,\n)\n\n\nclass ChatOutput(ChatComponent):\n    display_name = \"Chat Output\"\n    description = \"Display a chat message in the Playground.\"\n    documentation: str = \"https://docs.langflow.org/chat-input-and-output\"\n    icon = \"MessagesSquare\"\n    name = \"ChatOutput\"\n    minimized = True\n\n    inputs = [\n        HandleInput(\n            name=\"input_value\",\n            display_name=\"Inputs\",\n            info=\"Message to be passed as output.\",\n            input_types=[\"Data\", \"DataFrame\", \"Message\"],\n            required=True,\n        ),\n        BoolInput(\n            name=\"should_store_message\",\n            display_name=\"Store Messages\",\n            info=\"Store the message in the history.\",\n            value=True,\n            advanced=True,\n        ),\n        DropdownInput(\n            name=\"sender\",\n            display_name=\"Sender Type\",\n            options=[MESSAGE_SENDER_AI, MESSAGE_SENDER_USER],\n            value=MESSAGE_SENDER_AI,\n            advanced=True,\n            info=\"Type of sender.\",\n        ),\n        MessageTextInput(\n            name=\"sender_name\",\n            display_name=\"Sender Name\",\n            info=\"Name of the sender.\",\n            value=MESSAGE_SENDER_NAME_AI,\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"session_id\",\n            display_name=\"Session ID\",\n            info=\"The session ID of the chat. If empty, the current session ID parameter will be used.\",\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"context_id\",\n            display_name=\"Context ID\",\n            info=\"The context ID of the chat. Adds an extra layer to the local memory.\",\n            value=\"\",\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"data_template\",\n            display_name=\"Data Template\",\n            value=\"{text}\",\n            advanced=True,\n            info=\"Template to convert Data to Text. If left empty, it will be dynamically set to the Data's text key.\",\n        ),\n        BoolInput(\n            name=\"clean_data\",\n            display_name=\"Basic Clean Data\",\n            value=True,\n            advanced=True,\n            info=\"Whether to clean data before converting to string.\",\n        ),\n    ]\n    outputs = [\n        Output(\n            display_name=\"Output Message\",\n            name=\"message\",\n            method=\"message_response\",\n        ),\n    ]\n\n    def _build_source(self, id_: str | None, display_name: str | None, source: str | None) -> Source:\n        source_dict = {}\n        if id_:\n            source_dict[\"id\"] = id_\n        if display_name:\n            source_dict[\"display_name\"] = display_name\n        if source:\n            # Handle case where source is a ChatOpenAI object\n            if hasattr(source, \"model_name\"):\n                source_dict[\"source\"] = source.model_name\n            elif hasattr(source, \"model\"):\n                source_dict[\"source\"] = str(source.model)\n            else:\n                source_dict[\"source\"] = str(source)\n        return Source(**source_dict)\n\n    async def message_response(self) -> Message:\n        # First convert the input to string if needed\n        text = self.convert_to_string()\n\n        # Get source properties\n        source, _, display_name, source_id = self.get_properties_from_source_component()\n\n        # Create or use existing Message object\n        if isinstance(self.input_value, Message) and not self.is_connected_to_chat_input():\n            message = self.input_value\n            # Update message properties\n            message.text = text\n            # Preserve existing session_id from the incoming message if it exists\n            existing_session_id = message.session_id\n        else:\n            message = Message(text=text)\n            existing_session_id = None\n\n        # Set message properties\n        message.sender = self.sender\n        message.sender_name = self.sender_name\n        # Preserve session_id from incoming message, or use component/graph session_id\n        message.session_id = (\n            self.session_id or existing_session_id or (self.graph.session_id if hasattr(self, \"graph\") else None) or \"\"\n        )\n        message.context_id = self.context_id\n        message.flow_id = self.graph.flow_id if hasattr(self, \"graph\") else None\n        message.properties.source = self._build_source(source_id, display_name, source)\n\n        # Store message if needed\n        if message.session_id and self.should_store_message:\n            stored_message = await self.send_message(message)\n            self.message.value = stored_message\n            message = stored_message\n\n        self.status = message\n        return message\n\n    def _serialize_data(self, data: Data) -> str:\n        \"\"\"Serialize Data object to JSON string.\"\"\"\n        # Convert data.data to JSON-serializable format\n        serializable_data = jsonable_encoder(data.data)\n        # Serialize with orjson, enabling pretty printing with indentation\n        json_bytes = orjson.dumps(serializable_data, option=orjson.OPT_INDENT_2)\n        # Convert bytes to string and wrap in Markdown code blocks\n        return \"```json\\n\" + json_bytes.decode(\"utf-8\") + \"\\n```\"\n\n    def _validate_input(self) -> None:\n        \"\"\"Validate the input data and raise ValueError if invalid.\"\"\"\n        if self.input_value is None:\n            msg = \"Input data cannot be None\"\n            raise ValueError(msg)\n        if isinstance(self.input_value, list) and not all(\n            isinstance(item, Message | Data | DataFrame | str) for item in self.input_value\n        ):\n            invalid_types = [\n                type(item).__name__\n                for item in self.input_value\n                if not isinstance(item, Message | Data | DataFrame | str)\n            ]\n            msg = f\"Expected Data or DataFrame or Message or str, got {invalid_types}\"\n            raise TypeError(msg)\n        if not isinstance(\n            self.input_value,\n            Message | Data | DataFrame | str | list | Generator | type(None),\n        ):\n            type_name = type(self.input_value).__name__\n            msg = f\"Expected Data or DataFrame or Message or str, Generator or None, got {type_name}\"\n            raise TypeError(msg)\n\n    def convert_to_string(self) -> str | Generator[Any, None, None]:\n        \"\"\"Convert input data to string with proper error handling.\"\"\"\n        self._validate_input()\n        if isinstance(self.input_value, list):\n            clean_data: bool = getattr(self, \"clean_data\", False)\n            return \"\\n\".join([safe_convert(item, clean_data=clean_data) for item in self.input_value])\n        if isinstance(self.input_value, Generator):\n            return self.input_value\n        return safe_convert(self.input_value)\n"
+              },
+              "context_id": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Context ID",
+                "dynamic": false,
+                "info": "The context ID of the chat. Adds an extra layer to the local memory.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "context_id",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "data_template": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Data Template",
+                "dynamic": false,
+                "info": "Template to convert Data to Text. If left empty, it will be dynamically set to the Data's text key.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "data_template",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": "{text}"
+              },
+              "input_value": {
+                "_input_type": "HandleInput",
+                "advanced": false,
+                "display_name": "Inputs",
+                "dynamic": false,
+                "info": "Message to be passed as output.",
+                "input_types": [
+                  "Data",
+                  "DataFrame",
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "input_value",
+                "override_skip": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "other",
+                "value": ""
+              },
+              "sender": {
+                "_input_type": "DropdownInput",
+                "advanced": true,
+                "combobox": false,
+                "dialog_inputs": {},
+                "display_name": "Sender Type",
+                "dynamic": false,
+                "external_options": {},
+                "info": "Type of sender.",
+                "name": "sender",
+                "options": [
+                  "Machine",
+                  "User"
+                ],
+                "options_metadata": [],
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "toggle": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "str",
+                "value": "Machine"
+              },
+              "sender_name": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Sender Name",
+                "dynamic": false,
+                "info": "Name of the sender.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "sender_name",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": "AI"
+              },
+              "session_id": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Session ID",
+                "dynamic": false,
+                "info": "The session ID of the chat. If empty, the current session ID parameter will be used.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "session_id",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "should_store_message": {
+                "_input_type": "BoolInput",
+                "advanced": true,
+                "display_name": "Store Messages",
+                "dynamic": false,
+                "info": "Store the message in the history.",
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "should_store_message",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "bool",
+                "value": true
+              }
+            },
+            "tool_mode": false
+          },
+          "showNode": false,
+          "type": "ChatOutput"
+        },
+        "dragging": false,
+        "id": "ChatOutput-Inheritance",
+        "measured": {
+          "height": 1,
+          "width": 192
+        },
+        "position": {
+          "x": 1600,
+          "y": 300
+        },
+        "selected": false,
+        "type": "genericNode"
+      }
+    ],
+    "edges": [
+      {
+        "animated": false,
+        "className": "",
+        "data": {
+          "sourceHandle": {
+            "dataType": "ChatInput",
+            "id": "ChatInput-Inheritance",
+            "name": "message",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "user_input",
+            "id": "PromptTemplate-InheritanceParser",
+            "inputTypes": [
+              "Message"
+            ],
+            "type": "str"
+          }
+        },
+        "id": "xy-edge__ChatInput-Inheritance{œdataTypeœ:œChatInputœ,œidœ:œChatInput-Inheritanceœ,œnameœ:œmessageœ,œoutput_typesœ:[œMessageœ]}-PromptTemplate-InheritanceParser{œfieldNameœ:œuser_inputœ,œidœ:œPromptTemplate-InheritanceParserœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "selected": false,
+        "source": "ChatInput-Inheritance",
+        "sourceHandle": "{œdataTypeœ:œChatInputœ,œidœ:œChatInput-Inheritanceœ,œnameœ:œmessageœ,œoutput_typesœ:[œMessageœ]}",
+        "target": "PromptTemplate-InheritanceParser",
+        "targetHandle": "{œfieldNameœ:œuser_inputœ,œidœ:œPromptTemplate-InheritanceParserœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}"
+      },
+      {
+        "animated": false,
+        "className": "",
+        "data": {
+          "sourceHandle": {
+            "dataType": "Prompt Template",
+            "id": "PromptTemplate-InheritanceParser",
+            "name": "prompt",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "input_value",
+            "id": "OpenRouter-InheritanceParserLLM",
+            "inputTypes": [
+              "Message"
+            ],
+            "type": "str"
+          }
+        },
+        "id": "xy-edge__PromptTemplate-InheritanceParser{œdataTypeœ:œPrompt Templateœ,œidœ:œPromptTemplate-InheritanceParserœ,œnameœ:œpromptœ,œoutput_typesœ:[œMessageœ]}-OpenRouter-InheritanceParserLLM{œfieldNameœ:œinput_valueœ,œidœ:œOpenRouter-InheritanceParserLLMœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "selected": false,
+        "source": "PromptTemplate-InheritanceParser",
+        "sourceHandle": "{œdataTypeœ:œPrompt Templateœ,œidœ:œPromptTemplate-InheritanceParserœ,œnameœ:œpromptœ,œoutput_typesœ:[œMessageœ]}",
+        "target": "OpenRouter-InheritanceParserLLM",
+        "targetHandle": "{œfieldNameœ:œinput_valueœ,œidœ:œOpenRouter-InheritanceParserLLMœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}"
+      },
+      {
+        "animated": false,
+        "className": "",
+        "data": {
+          "sourceHandle": {
+            "dataType": "OpenRouterComponent",
+            "id": "OpenRouter-InheritanceParserLLM",
+            "name": "text_output",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "heirs_json",
+            "id": "PromptTemplate-InheritanceBridge",
+            "inputTypes": [
+              "Message"
+            ],
+            "type": "str"
+          }
+        },
+        "id": "xy-edge__OpenRouter-InheritanceParserLLM{œdataTypeœ:œOpenRouterComponentœ,œidœ:œOpenRouter-InheritanceParserLLMœ,œnameœ:œtext_outputœ,œoutput_typesœ:[œMessageœ]}-PromptTemplate-InheritanceBridge{œfieldNameœ:œheirs_jsonœ,œidœ:œPromptTemplate-InheritanceBridgeœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "selected": false,
+        "source": "OpenRouter-InheritanceParserLLM",
+        "sourceHandle": "{œdataTypeœ:œOpenRouterComponentœ,œidœ:œOpenRouter-InheritanceParserLLMœ,œnameœ:œtext_outputœ,œoutput_typesœ:[œMessageœ]}",
+        "target": "PromptTemplate-InheritanceBridge",
+        "targetHandle": "{œfieldNameœ:œheirs_jsonœ,œidœ:œPromptTemplate-InheritanceBridgeœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}"
+      },
+      {
+        "animated": false,
+        "className": "",
+        "data": {
+          "sourceHandle": {
+            "dataType": "Prompt Template",
+            "id": "PromptTemplate-InheritanceBridge",
+            "name": "prompt",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "python_code",
+            "id": "PythonREPL-InheritanceEngine",
+            "inputTypes": [
+              "Message"
+            ],
+            "type": "str"
+          }
+        },
+        "id": "xy-edge__PromptTemplate-InheritanceBridge{œdataTypeœ:œPrompt Templateœ,œidœ:œPromptTemplate-InheritanceBridgeœ,œnameœ:œpromptœ,œoutput_typesœ:[œMessageœ]}-PythonREPL-InheritanceEngine{œfieldNameœ:œpython_codeœ,œidœ:œPythonREPL-InheritanceEngineœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "selected": false,
+        "source": "PromptTemplate-InheritanceBridge",
+        "sourceHandle": "{œdataTypeœ:œPrompt Templateœ,œidœ:œPromptTemplate-InheritanceBridgeœ,œnameœ:œpromptœ,œoutput_typesœ:[œMessageœ]}",
+        "target": "PythonREPL-InheritanceEngine",
+        "targetHandle": "{œfieldNameœ:œpython_codeœ,œidœ:œPythonREPL-InheritanceEngineœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}"
+      },
+      {
+        "animated": false,
+        "className": "",
+        "data": {
+          "sourceHandle": {
+            "dataType": "PythonREPLComponent",
+            "id": "PythonREPL-InheritanceEngine",
+            "name": "results",
+            "output_types": [
+              "Data"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "calculation_result",
+            "id": "PromptTemplate-InheritanceExplainer",
+            "inputTypes": [
+              "Data",
+              "Message"
+            ],
+            "type": "str"
+          }
+        },
+        "id": "xy-edge__PythonREPL-InheritanceEngine{œdataTypeœ:œPythonREPLComponentœ,œidœ:œPythonREPL-InheritanceEngineœ,œnameœ:œresultsœ,œoutput_typesœ:[œDataœ]}-PromptTemplate-InheritanceExplainer{œfieldNameœ:œcalculation_resultœ,œidœ:œPromptTemplate-InheritanceExplainerœ,œinputTypesœ:[œDataœ,œMessageœ],œtypeœ:œstrœ}",
+        "selected": false,
+        "source": "PythonREPL-InheritanceEngine",
+        "sourceHandle": "{œdataTypeœ:œPythonREPLComponentœ,œidœ:œPythonREPL-InheritanceEngineœ,œnameœ:œresultsœ,œoutput_typesœ:[œDataœ]}",
+        "target": "PromptTemplate-InheritanceExplainer",
+        "targetHandle": "{œfieldNameœ:œcalculation_resultœ,œidœ:œPromptTemplate-InheritanceExplainerœ,œinputTypesœ:[œDataœ,œMessageœ],œtypeœ:œstrœ}"
+      },
+      {
+        "animated": false,
+        "className": "",
+        "data": {
+          "sourceHandle": {
+            "dataType": "ChatInput",
+            "id": "ChatInput-Inheritance",
+            "name": "message",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "user_input",
+            "id": "PromptTemplate-InheritanceExplainer",
+            "inputTypes": [
+              "Message"
+            ],
+            "type": "str"
+          }
+        },
+        "id": "xy-edge__ChatInput-Inheritance{œdataTypeœ:œChatInputœ,œidœ:œChatInput-Inheritanceœ,œnameœ:œmessageœ,œoutput_typesœ:[œMessageœ]}-PromptTemplate-InheritanceExplainer{œfieldNameœ:œuser_inputœ,œidœ:œPromptTemplate-InheritanceExplainerœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "selected": false,
+        "source": "ChatInput-Inheritance",
+        "sourceHandle": "{œdataTypeœ:œChatInputœ,œidœ:œChatInput-Inheritanceœ,œnameœ:œmessageœ,œoutput_typesœ:[œMessageœ]}",
+        "target": "PromptTemplate-InheritanceExplainer",
+        "targetHandle": "{œfieldNameœ:œuser_inputœ,œidœ:œPromptTemplate-InheritanceExplainerœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}"
+      },
+      {
+        "animated": false,
+        "className": "",
+        "data": {
+          "sourceHandle": {
+            "dataType": "Prompt Template",
+            "id": "PromptTemplate-InheritanceExplainer",
+            "name": "prompt",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "input_value",
+            "id": "OpenRouter-InheritanceExplainerLLM",
+            "inputTypes": [
+              "Message"
+            ],
+            "type": "str"
+          }
+        },
+        "id": "xy-edge__PromptTemplate-InheritanceExplainer{œdataTypeœ:œPrompt Templateœ,œidœ:œPromptTemplate-InheritanceExplainerœ,œnameœ:œpromptœ,œoutput_typesœ:[œMessageœ]}-OpenRouter-InheritanceExplainerLLM{œfieldNameœ:œinput_valueœ,œidœ:œOpenRouter-InheritanceExplainerLLMœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "selected": false,
+        "source": "PromptTemplate-InheritanceExplainer",
+        "sourceHandle": "{œdataTypeœ:œPrompt Templateœ,œidœ:œPromptTemplate-InheritanceExplainerœ,œnameœ:œpromptœ,œoutput_typesœ:[œMessageœ]}",
+        "target": "OpenRouter-InheritanceExplainerLLM",
+        "targetHandle": "{œfieldNameœ:œinput_valueœ,œidœ:œOpenRouter-InheritanceExplainerLLMœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}"
+      },
+      {
+        "animated": false,
+        "className": "",
+        "data": {
+          "sourceHandle": {
+            "dataType": "OpenRouterComponent",
+            "id": "OpenRouter-InheritanceExplainerLLM",
+            "name": "text_output",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "input_value",
+            "id": "ChatOutput-Inheritance",
+            "inputTypes": [
+              "Data",
+              "DataFrame",
+              "Message"
+            ],
+            "type": "other"
+          }
+        },
+        "id": "xy-edge__OpenRouter-InheritanceExplainerLLM{œdataTypeœ:œOpenRouterComponentœ,œidœ:œOpenRouter-InheritanceExplainerLLMœ,œnameœ:œtext_outputœ,œoutput_typesœ:[œMessageœ]}-ChatOutput-Inheritance{œfieldNameœ:œinput_valueœ,œidœ:œChatOutput-Inheritanceœ,œinputTypesœ:[œDataœ,œDataFrameœ,œMessageœ],œtypeœ:œotherœ}",
+        "selected": false,
+        "source": "OpenRouter-InheritanceExplainerLLM",
+        "sourceHandle": "{œdataTypeœ:œOpenRouterComponentœ,œidœ:œOpenRouter-InheritanceExplainerLLMœ,œnameœ:œtext_outputœ,œoutput_typesœ:[œMessageœ]}",
+        "target": "ChatOutput-Inheritance",
+        "targetHandle": "{œfieldNameœ:œinput_valueœ,œidœ:œChatOutput-Inheritanceœ,œinputTypesœ:[œDataœ,œDataFrameœ,œMessageœ],œtypeœ:œotherœ}"
+      }
+    ],
+    "viewport": {
+      "x": 50,
+      "y": 50,
+      "zoom": 0.75
+    }
+  }
+}

@@ -1,0 +1,1 @@
+"""AL-MOUSTACHAR Pydantic schemas package."""

@@ -1,10 +1,28 @@
 # AL-MOUSTACHAR — Python dependencies (Python 3.12.8, venv + pip)
-# Phase 0 (Task 0): shared state schema + invocation contract + tests only.
 
+# Core & Validation
 pydantic>=2.7,<3
+python-dotenv>=1.0.0
 pytest>=8.0
-langgraph>=1.0,<2.0
 
-# NOTE: the OpenRouter LLM client, fastapi/uvicorn and vector-store clients
-# are deliberately NOT listed yet. They will be added in their own approved
-# phases to avoid unused dependencies.
+# Orchestration
+langgraph>=1.0,<2.0
+langchain-core>=0.3.0
+
+# Data & Astra DB
+astrapy>=2.3.0
+
+# Networking & HTTP Clients
+httpx>=0.27.0
+requests>=2.31.0
+
+# ORM & local persistence (SQLite default, overridable via DATABASE_URL)
+sqlalchemy>=2.0.0
+
+# Backend REST API
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pyjwt>=2.9.0
+python-multipart>=0.0.12
+pypdf>=4.0.0
+mcp>=2.3.0

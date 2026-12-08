@@ -1,0 +1,158 @@
+{
+  "chikak_fr": {
+    "backend": {
+      "question": "Quelles sont les conditions du divorce pour discorde (Chikak) selon les articles 94 à 97 de la Moudawana ?",
+      "language": "fr",
+      "use_rag": true
+    },
+    "langflow": {
+      "input_value": "Quelles sont les conditions du divorce pour discorde (Chikak) selon les articles 94 à 97 de la Moudawana ?",
+      "input_type": "chat",
+      "output_type": "chat",
+      "tweaks": {}
+    }
+  },
+  "chikak_ar": {
+    "backend": {
+      "question": "ما هي شروط وإجراءات التطليق للشقاق وفق المواد 94 إلى 97 من مدونة الأسرة؟",
+      "language": "ar",
+      "use_rag": true
+    },
+    "langflow": {
+      "input_value": "ما هي شروط وإجراءات التطليق للشقاق وفق المواد 94 إلى 97 من مدونة الأسرة؟",
+      "input_type": "chat",
+      "output_type": "chat",
+      "tweaks": {}
+    }
+  },
+  "consentement_fr": {
+    "backend": {
+      "question": "Que prévoit l’article 114 de la Moudawana sur le divorce par consentement mutuel ?",
+      "language": "fr",
+      "use_rag": true
+    },
+    "langflow": {
+      "input_value": "Que prévoit l’article 114 de la Moudawana sur le divorce par consentement mutuel ?",
+      "input_type": "chat",
+      "output_type": "chat",
+      "tweaks": {}
+    }
+  },
+  "consentement_ar": {
+    "backend": {
+      "question": "ما هي إجراءات الطلاق بالتراضي وفق المادة 114 من مدونة الأسرة؟",
+      "language": "ar",
+      "use_rag": true
+    },
+    "langflow": {
+      "input_value": "ما هي إجراءات الطلاق بالتراضي وفق المادة 114 من مدونة الأسرة؟",
+      "input_type": "chat",
+      "output_type": "chat",
+      "tweaks": {}
+    }
+  },
+  "khul_fr": {
+    "backend": {
+      "question": "Que prévoient les articles 115 à 120 de la Moudawana sur le khul ?",
+      "language": "fr",
+      "use_rag": true
+    },
+    "langflow": {
+      "input_value": "Que prévoient les articles 115 à 120 de la Moudawana sur le khul ?",
+      "input_type": "chat",
+      "output_type": "chat",
+      "tweaks": {}
+    }
+  },
+  "khul_ar": {
+    "backend": {
+      "question": "ما هي أحكام الطلاق بالخلع وفق المواد 115 إلى 120 من مدونة الأسرة؟",
+      "language": "ar",
+      "use_rag": true
+    },
+    "langflow": {
+      "input_value": "ما هي أحكام الطلاق بالخلع وفق المواد 115 إلى 120 من مدونة الأسرة؟",
+      "input_type": "chat",
+      "output_type": "chat",
+      "tweaks": {}
+    }
+  },
+  "hors_perimetre": {
+    "backend": {
+      "question": "Quel article de la Moudawana fixe la procédure pour immatriculer une base sur Mars ?",
+      "language": "fr",
+      "use_rag": true
+    },
+    "langflow": {
+      "input_value": "Quel article de la Moudawana fixe la procédure pour immatriculer une base sur Mars ?",
+      "input_type": "chat",
+      "output_type": "chat",
+      "tweaks": {}
+    }
+  },
+  "abstention_ar": {
+    "backend": {
+      "question": "هل تحدد مدونة الأسرة شروط ترخيص محطة فضائية على سطح المريخ؟ اذكر إن كانت النصوص المسترجعة غير كافية.",
+      "language": "ar",
+      "use_rag": true
+    },
+    "langflow": {
+      "input_value": "هل تحدد مدونة الأسرة شروط ترخيص محطة فضائية على سطح المريخ؟ اذكر إن كانت النصوص المسترجعة غير كافية.",
+      "input_type": "chat",
+      "output_type": "chat",
+      "tweaks": {}
+    }
+  },
+  "reflection_sans_sources": {
+    "langflow": {
+      "input_value": "{\"question\":\"Quel article de la Moudawana fixe la procédure pour immatriculer une base sur Mars ?\",\"answer\":\"Les textes juridiques officiels fournis sont insuffisants pour répondre.\",\"claimed_sources\":[],\"language\":\"fr\"}",
+      "input_type": "chat",
+      "output_type": "chat",
+      "tweaks": {}
+    },
+    "mcp": {
+      "question": "Quel article de la Moudawana fixe la procédure pour immatriculer une base sur Mars ?",
+      "answer": "Les textes juridiques officiels fournis sont insuffisants pour répondre.",
+      "claimed_sources": [],
+      "language": "fr"
+    }
+  },
+  "fallback_orientation": {
+    "langflow": {
+      "input_value": "Comment préparer un tajine aux citrons confits ?",
+      "input_type": "chat",
+      "output_type": "chat",
+      "tweaks": {}
+    }
+  },
+  "heritage": {
+    "backend": {
+      "deceased_gender": "M",
+      "total_assets": 120000,
+      "debts": 0,
+      "num_wives_married": 1,
+      "num_sons": 1,
+      "num_daughters": 1,
+      "language": "fr"
+    },
+    "langflow": {
+      "input_value": "{\"deceased_gender\":\"M\",\"total_assets\":120000,\"debts\":0,\"num_wives_married\":1,\"num_sons\":1,\"num_daughters\":1,\"language\":\"fr\"}",
+      "input_type": "chat",
+      "output_type": "chat",
+      "tweaks": {}
+    }
+  },
+  "audit": {
+    "backend": {
+      "text": "Bail commercial fictif. Clause résolutoire : le bail peut être résilié pour loyers impayés sans mise en demeure.",
+      "language": "fr",
+      "title": "Bail fictif"
+    },
+    "langflow": {
+      "input_value": "Bail commercial fictif. Clause résolutoire : le bail peut être résilié pour loyers impayés sans mise en demeure.",
+      "input_type": "chat",
+      "output_type": "chat",
+      "tweaks": {}
+    }
+  }
+}

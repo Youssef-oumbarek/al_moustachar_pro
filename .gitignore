@@ -2,6 +2,7 @@
 
 # Secrets and environment (NEVER commit)
 .env
+.env.*
 *.env
 !.env.example
 
@@ -22,6 +23,22 @@ env/
 .vscode/
 .idea/
 *.swp
+
+# Data
+data/
+*.zip
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+node_modules/
+dist/
+*.log
+.vercel/
+docs/demo_video_al_moustachar/capture*/
+docs/demo_video_al_moustachar/*.mp4
 
 # OS
 Thumbs.db

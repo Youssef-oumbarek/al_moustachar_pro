@@ -1,0 +1,184 @@
+1
+00:00:00,000 --> 00:00:03,971
+Le droit ne devrait pas être difficile à
+trouver.
+
+2
+00:00:03,971 --> 00:00:07,941
+Pourtant, comprendre une règle, préparer
+une démarche et suivre
+
+3
+00:00:07,941 --> 00:00:11,471
+son évolution demande du temps.
+AL-MOUSTACHAR rassemble ces
+
+4
+00:00:11,471 --> 00:00:15,000
+étapes dans une plateforme marocaine,
+bilingue et accessible.
+
+5
+00:00:15,000 --> 00:00:19,564
+Depuis la barre supérieure, les services
+suivent un parcours clair. Le
+
+6
+00:00:19,564 --> 00:00:24,128
+citoyen consulte l’assistant, prépare un
+dossier et suit son avancement. Le
+
+7
+00:00:24,128 --> 00:00:28,691
+juriste retrouve les dossiers qui lui sont
+confiés; l’administrateur supervise selon
+
+8
+00:00:28,691 --> 00:00:33,255
+ses droits. Chaque compte conserve ses
+propres données, avec un accès
+
+9
+00:00:33,255 --> 00:00:37,404
+adapté à son profil. Dans le chat, une
+question en
+
+10
+00:00:37,404 --> 00:00:41,553
+français ou en arabe lance une recherche
+dans le corpus
+
+11
+00:00:41,553 --> 00:00:45,702
+juridique. Pour le Chikak, le système
+cible la Moudawana, notamment
+
+12
+00:00:45,702 --> 00:00:49,851
+les articles 94 à 97. Pour le consentement
+mutuel et
+
+13
+00:00:49,851 --> 00:00:54,000
+le khul, il peut retrouver les articles
+114 à 120.
+
+14
+00:00:54,000 --> 00:00:58,663
+La réponse s’appuie sur les textes
+retrouvés et présente ses références
+
+15
+00:00:58,663 --> 00:01:03,326
+pour vérification. Le score de confiance
+indique la correspondance de la
+
+16
+00:01:03,326 --> 00:01:07,565
+recherche; il ne certifie pas, à lui seul,
+une réponse
+
+17
+00:01:07,565 --> 00:01:11,804
+juridique. Si les sources manquent ou si
+les textes sont
+
+18
+00:01:11,804 --> 00:01:16,043
+insuffisants, l’assistant le signale sans
+compléter au hasard. Le score
+
+19
+00:01:16,043 --> 00:01:20,283
+est alors plafonné à 35 %, le statut passe
+en
+
+20
+00:01:20,283 --> 00:01:24,522
+mode dégradé et une revue humaine est
+demandée. Cette limite
+
+21
+00:01:24,522 --> 00:01:28,761
+reste visible avant que l’utilisateur ne
+s’appuie sur une réponse
+
+22
+00:01:28,761 --> 00:01:33,000
+incertaine, et rappelle qu’un professionnel
+peut vérifier les situations particulières.
+
+23
+00:01:33,000 --> 00:01:37,806
+Pour passer à l’action, E-Filing permet de
+créer un dossier sur
+
+24
+00:01:37,806 --> 00:01:42,612
+la plateforme et d’y joindre les
+informations nécessaires. Le suivi affiche
+
+25
+00:01:42,612 --> 00:01:47,417
+son statut et ses étapes. La médiation
+ouvre une demande de
+
+26
+00:01:47,417 --> 00:01:51,786
+résolution amiable et en suit le
+traitement selon les accès
+
+27
+00:01:51,786 --> 00:01:56,155
+autorisés. L’audit documentaire analyse un
+contrat et met en évidence
+
+28
+00:01:56,155 --> 00:02:00,524
+les clauses à examiner au regard des
+sources disponibles. Si
+
+29
+00:02:00,524 --> 00:02:04,893
+l’analyse est incomplète, le système le
+signale et peut demander
+
+30
+00:02:04,893 --> 00:02:09,262
+une revue. Des notifications suivent les
+événements enregistrés. Ces outils
+
+31
+00:02:09,262 --> 00:02:13,631
+organisent le parcours; ils ne remplacent
+pas le dépôt officiel
+
+32
+00:02:13,631 --> 00:02:18,000
+au tribunal, l’avis d’un avocat ou la
+décision du juge.
+
+33
+00:02:18,000 --> 00:02:22,583
+AL-MOUSTACHAR rassemble un assistant
+sourcé, des démarches, du suivi et
+
+34
+00:02:22,583 --> 00:02:27,167
+des outils d’analyse en français et en
+arabe. Les accès
+
+35
+00:02:27,167 --> 00:02:31,750
+suivent le rôle de chacun; les réponses
+incertaines appellent un
+
+36
+00:02:31,750 --> 00:02:35,875
+contrôle humain. Une plateforme pour
+comprendre, préparer et suivre
+
+37
+00:02:35,875 --> 00:02:40,000
+ses démarches, avec plus de clarté à
+chaque étape.

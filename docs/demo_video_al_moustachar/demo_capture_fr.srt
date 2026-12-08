@@ -1,0 +1,163 @@
+1
+00:00:00,167 --> 00:00:04,625
+Voici Al Moustachar, une plateforme bilingue pour consulter le droit
+
+2
+00:00:04,625 --> 00:00:09,084
+marocain et organiser ses démarches. Cette démonstration a été enregistrée
+
+3
+00:00:09,084 --> 00:00:12,205
+dans le navigateur avec des dossiers fictifs.
+
+4
+00:00:12,906 --> 00:00:17,255
+Depuis l’accueil, le bouton de langue bascule l’interface en arabe.
+
+5
+00:00:17,255 --> 00:00:21,604
+Le sens de lecture s’inverse. Le retour au français restaure
+
+6
+00:00:21,604 --> 00:00:24,214
+la navigation de gauche à droite.
+
+7
+00:00:24,915 --> 00:00:29,151
+Une fois connecté, le compte citoyen retrouve le tableau de
+
+8
+00:00:29,151 --> 00:00:33,387
+bord. Les menus du haut regroupent les consultations et les
+
+9
+00:00:33,387 --> 00:00:36,352
+démarches. Le profil détermine les outils visibles.
+
+10
+00:00:37,063 --> 00:00:41,995
+Première question, le divorce pour discorde, aussi appelé Chikak. Dans
+
+11
+00:00:41,995 --> 00:00:46,929
+ce cas, la recherche cible les articles quatre-vingt-quatorze à quatre-vingt-dix-sept
+
+12
+00:00:46,929 --> 00:00:48,408
+de la Moudawana.
+
+13
+00:00:49,105 --> 00:00:53,150
+Les quatre articles attendus sont présents. L’interface indique les limites
+
+14
+00:00:53,150 --> 00:00:57,194
+des textes et demande une revue humaine. Le score reste
+
+15
+00:00:57,194 --> 00:01:01,238
+toutefois à soixante et onze pour cent sur cet exemple.
+
+16
+00:01:01,949 --> 00:01:06,371
+Je pose ensuite une question en arabe sur le consentement
+
+17
+00:01:06,371 --> 00:01:10,794
+mutuel. Le corpus retourne l’article cent quatorze, et l’interface demande
+
+18
+00:01:10,794 --> 00:01:11,678
+une revue.
+
+19
+00:01:12,391 --> 00:01:16,089
+Après un premier échec, un nouvel essai sur le khoul
+
+20
+00:01:16,089 --> 00:01:19,787
+retrouve les articles cent quinze à cent vingt. Une revue
+
+21
+00:01:19,787 --> 00:01:20,896
+humaine reste demandée.
+
+22
+00:01:21,615 --> 00:01:26,346
+Pendant cette passe, le service affiche une indisponibilité temporaire. La
+
+23
+00:01:26,346 --> 00:01:30,604
+capture montre le message d’erreur reçu dans le navigateur.
+
+24
+00:01:31,326 --> 00:01:35,829
+Passons au dépôt électronique. Je remplis une requête avec des
+
+25
+00:01:35,829 --> 00:01:40,334
+parties fictives et les informations du litige. Le dépôt est
+
+26
+00:01:40,334 --> 00:01:42,135
+enregistré dans la plateforme.
+
+27
+00:01:42,847 --> 00:01:47,256
+Le dépôt aboutit. L’écran affiche une référence qui servira à
+
+28
+00:01:47,256 --> 00:01:49,902
+retrouver le dossier dans les démarches.
+
+29
+00:01:50,609 --> 00:01:54,565
+Dans le suivi, la référence permet d’ouvrir le dossier et
+
+30
+00:01:54,565 --> 00:01:56,543
+de consulter les étapes enregistrées.
+
+31
+00:01:57,257 --> 00:02:01,646
+La médiation offre un autre parcours. Je crée une demande
+
+32
+00:02:01,646 --> 00:02:05,598
+de résolution amiable et la plateforme confirme son enregistrement.
+
+33
+00:02:06,307 --> 00:02:10,257
+Pour l’audit documentaire, je colle un extrait fictif de bail
+
+34
+00:02:10,257 --> 00:02:13,812
+commercial qui prévoit une résiliation sans mise en demeure.
+
+35
+00:02:14,521 --> 00:02:18,230
+L’audit retourne l’article trente-trois de la loi sur les baux
+
+36
+00:02:18,230 --> 00:02:21,197
+commerciaux et indique qu’une revue humaine est requise.
+
+37
+00:02:21,900 --> 00:02:26,567
+Le profil avocat ouvre le portail de revue juridique. Les
+
+38
+00:02:26,567 --> 00:02:30,300
+éléments affichés ici appartiennent à l’environnement de démonstration.
+
+39
+00:02:31,019 --> 00:02:35,598
+Le profil administrateur donne accès à la supervision. Depuis une
+
+40
+00:02:35,598 --> 00:02:40,176
+même plateforme, chaque rôle retrouve les outils nécessaires pour consulter,
+
+41
+00:02:40,176 --> 00:02:42,465
+préparer ou suivre une démarche.
